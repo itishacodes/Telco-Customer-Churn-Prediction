@@ -1,61 +1,85 @@
-**Name: Itisha Maheshwari**\
-**Reg No: 23BCE10851**\
-**Application no: IN26011626**
-
-# AI-ML-Assignment-2
 # Telco Customer Churn Prediction
 
+A Logistic Regression classifier that predicts whether a telecommunications customer is likely to churn, using demographic information, account details, and service usage. The aim is to help a company identify at-risk customers and target them with retention strategies.
+
 ## Objective
-The primary objective of this project is to develop a predictive model using Logistic Regression to determine whether a telecommunications customer is likely to leave (churn). By analyzing demographic information, account details, and service usage, the model aims to help the company identify at-risk customers and proactively implement retention strategies.
 
-## Dataset Link
-The dataset used for this project is the **Telco Customer Churn** dataset.
-* **Source:** Kaggle
-* **Link:** [Telco Customer Churn Dataset](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+Build and evaluate a binary classification model for customer churn, and identify the factors most associated with customers leaving.
 
-## Libraries Used
-The following Python libraries were utilized for data manipulation, preprocessing, model development, and evaluation:
-* **Pandas (`pandas`)**: For loading the dataset, data manipulation, and exploratory data analysis.
-* **NumPy (`numpy`)**: For numerical computations and handling array operations.
-* **Scikit-Learn (`sklearn`)**: 
-  * `train_test_split`: To partition the data into training and testing sets.
-  * `StandardScaler`: To standardize numerical features for the Logistic Regression model.
-  * `LogisticRegression`: To build and train the classification model.
-  * `metrics` (`accuracy_score`, `precision_score`, `recall_score`, `f1_score`, `confusion_matrix`): To evaluate the model's performance.
+## Dataset
+
+- **Source:** [Kaggle: Telco Customer Churn](https://www.kaggle.com/datasets/blastchar/telco-customer-churn)
+- **Target variable:** `Churn` (Yes/No)
+- **Feature types:**
+  - Numerical: e.g. `tenure`, `MonthlyCharges`, `TotalCharges`
+  - Categorical: e.g. `Contract`, `PaymentMethod`, internet and phone service options, demographics
 
 ## Methodology
-The project follows a structured data science workflow divided into distinct tasks:
 
-1. **Data Understanding**:
-   * Loaded the dataset and examined the initial records.
-   * Categorized features into numerical (e.g., `tenure`, `MonthlyCharges`), categorical (e.g., `Contract`, `PaymentMethod`), and identified the target variable (`Churn`).
+### 1. Data Understanding
+- Loaded the dataset and inspected the initial records.
+- Separated features into numerical and categorical groups and identified the target variable.
 
-2. **Data Preprocessing**:
-   * **Missing Values**: Handled blank space entries in the `TotalCharges` column (associated with new customers) by coercing them to `NaN` and dropping the affected rows.
-   * **Feature Engineering/Encoding**: Converted the target variable (`Yes`/`No`) into binary format (`1`/`0`). Applied One-Hot Encoding (`pd.get_dummies()`) to transform categorical text variables into machine-readable numerical formats.
-   * **Data Splitting**: Split the dataset into an 80% training set and a 20% testing set to ensure objective evaluation.
-   * **Scaling**: Applied Standard Scaling to continuous numerical variables to optimize the Logistic Regression algorithm's convergence and performance.
+### 2. Preprocessing
+- **Missing values:** `TotalCharges` contained blank entries (associated with new customers). These were coerced to `NaN` and the affected rows were dropped.
+- **Encoding:** Converted the target from Yes/No to 1/0 and one-hot encoded categorical variables with `pd.get_dummies()`.
+- **Train/test split:** 80% training, 20% testing.
+- **Scaling:** Applied `StandardScaler` to continuous numerical variables to support convergence of the Logistic Regression solver.
 
-3. **Model Development**:
-   * Instantiated a Logistic Regression model.
-   * Trained (fitted) the model using the 80% training data.
-   * Generated churn predictions on the unseen 20% test dataset.
+### 3. Model Development
+- Trained a `LogisticRegression` model on the training set.
+- Generated churn predictions on the unseen test set.
 
-4. **Model Evaluation**:
-   * Evaluated the model against standard classification metrics: Accuracy, Precision, Recall, and F1-Score.
-   * Analyzed the Confusion Matrix to understand the distribution of True Positives, True Negatives, False Positives, and False Negatives.
+### 4. Evaluation
+- Measured accuracy, precision, recall, and F1-score.
+- Analyzed the confusion matrix to understand true/false positives and negatives.
 
 ## Results
-The Logistic Regression model establishes a strong baseline for predicting customer churn. Based on typical evaluations of this dataset:
-* **Accuracy Score**: The model generally achieves an accuracy of ~80%, correctly classifying the majority of instances.
-* **Precision & Recall**: The model typically exhibits higher precision than recall. This indicates that while the model is relatively accurate when it flags a customer as a churner, it misses a portion of actual churners (False Negatives).
-* **Confusion Matrix Insights**: The highest volume of predictions falls into the True Negative category (correctly identifying customers who stay), reflecting the underlying class imbalance in the dataset.
 
-## Conclusion
-This analysis successfully implemented a Logistic Regression model to forecast customer churn. 
+| Metric | Value |
+|---|---|
+| Accuracy | `<your value>` |
+| Precision | `<your value>` |
+| Recall | `<your value>` |
+| F1-score | `<your value>` |
 
-**Key Findings & Influencing Factors:**
-The model indicates that customer churn is highly driven by contract type, tenure, and financial obligations. Customers on month-to-month contracts, those with shorter tenures, and those with higher monthly charges are at the greatest risk of leaving. Identifying these cohorts allows the telecommunications company to target them with specific retention campaigns.
+<!-- Add your confusion matrix image here: ![Confusion Matrix](./confusion_matrix.png) -->
 
-**Limitations:**
-A key limitation of using Logistic Regression for this problem is its assumption of linearity between the independent variables and the log-odds of the dependent variable. It may fail to capture complex, non-linear, or intertwined behavioral patterns (e.g., how the combination of having dependents and specific internet services jointly affects churn), which more complex algorithms like Random Forests or Gradient Boosting might detect more effectively.
+**Observations**
+- The dataset is imbalanced, with more customers staying than leaving, so most correct predictions fall into the true negative category.
+- Precision and recall reveal a trade-off: a model with higher precision than recall is accurate when it flags a churner but misses some actual churners (false negatives).
+
+## Key Findings
+
+Customers most at risk of churning tend to be those with:
+- **Month-to-month contracts**
+- **Shorter tenure**
+- **Higher monthly charges**
+
+Identifying these segments lets a company focus retention campaigns where they are most likely to matter.
+
+## Limitations
+
+- Logistic Regression assumes a linear relationship between the features and the log-odds of churn, so it may miss non-linear or interacting patterns (for example, how having dependents combined with specific internet services affects churn).
+- Class imbalance can bias the model toward the majority class. Techniques such as class weighting or resampling were not applied in this baseline.
+
+## Future Work
+
+- Compare against Random Forest and Gradient Boosting models.
+- Address class imbalance (class weights, SMOTE) and tune the decision threshold to improve recall.
+- Add cross-validation and ROC-AUC / precision-recall analysis.
+
+## Tech Stack
+
+Python, pandas, NumPy, scikit-learn
+
+## How to Run
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+pip install pandas numpy scikit-learn
+jupyter notebook
+```
+
+Download the dataset from the Kaggle link above and place it in the project folder before running the notebook.
